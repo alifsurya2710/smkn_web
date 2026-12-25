@@ -1,4 +1,4 @@
-﻿@extends('layouts.dashboard')
+@extends('layouts.dashboard')
 
 @section('title', 'Pengaturan Fitur BLUD')
 
@@ -32,7 +32,7 @@
                     <div class="sm:col-span-full">
                         <label for="blud_title" class="block text-sm font-medium leading-6 text-slate-900 font-semibold">Judul Halaman</label>
                         <div class="mt-2">
-                            <input type="text" name="blud_title" id="blud_title" value="{{ $settings['blud_title'] ?? 'PRA BLUD RA AL-IKHWAN' }}" class="block w-full rounded-md border-0 py-1.5 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:text-sm sm:leading-6">
+                            <input type="text" name="blud_title" id="blud_title" value="{{ $settings['blud_title'] ?? 'PRA BLUD RA & KOBER AL-IKHWAN' }}" class="block w-full rounded-md border-0 py-1.5 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:text-sm sm:leading-6">
                         </div>
                     </div>
 

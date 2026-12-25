@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # Block access to hidden files/directories (except .well-known) and sensitive extensions
+    RewriteRule ^\.(?!well-known/) - [F,L]
+    RewriteRule \.(env|sql|log|bak|old|ini|sh|swp)$ - [F,L,NC]
+
+    # Prevent PHP execution inside uploaded storage directory
+    RewriteRule ^storage/.*\.(php|phtml|php3|php4|php5|phar)$ - [F,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

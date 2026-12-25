@@ -31,6 +31,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'target_jenjang',
         'password',
         'nisn',
         'no_telp',
@@ -40,6 +41,8 @@ class User extends Authenticatable
         'rank',
         'position',
         'subject',
+        'bio',
+        'quote',
         'photo',
         'is_management',
         'order',
@@ -64,6 +67,11 @@ class User extends Authenticatable
         return $this->hasMany(StudentReport::class, 'student_id');
     }
 
+    public function ppdbApplications()
+    {
+        return $this->hasMany(PpdbApplication::class);
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -72,6 +80,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'social_token',
+        'social_refresh_token',
     ];
 
     /**

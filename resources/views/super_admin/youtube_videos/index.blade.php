@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -110,7 +110,7 @@
                         <div class="space-y-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Judul Video</label>
-                                <input type="text" name="title" required class="w-full rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500" placeholder="Konten Video RA AL-IKHWAN">
+                                <input type="text" name="title" required class="w-full rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500" placeholder="Konten Video RA & KOBER AL-IKHWAN">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">URL YouTube</label>

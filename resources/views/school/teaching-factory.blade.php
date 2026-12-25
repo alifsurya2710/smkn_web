@@ -1,4 +1,4 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', $settings['tefa_title'] ?? 'Teaching Factory (TEFA)')
 
@@ -23,7 +23,7 @@
                         {{ $settings['tefa_hero_title'] ?? 'TEACHING FACTORY' }}
                     </h2>
                     <p class="text-xl md:text-3xl font-bold text-white uppercase tracking-[0.4em] drop-shadow-lg font-inner">
-                        {{ $settings['tefa_hero_subtitle'] ?? 'RA AL-IKHWAN' }}
+                        {{ $settings['tefa_hero_subtitle'] ?? 'RA & KOBER AL-IKHWAN' }}
                     </p>
                 </div>
             </div>
@@ -37,7 +37,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-20">
         <div class="bg-white rounded-[2rem] shadow-xl p-8 md:p-16 border border-slate-50" data-aos="fade-up" data-aos-offset="100" data-aos-duration="800" data-aos-delay="200">
             <h2 class="text-2xl md:text-4xl font-extrabold text-[#7C3AED] mb-8 font-outfit uppercase tracking-tight">
-                {{ $settings['tefa_title'] ?? 'TEACHING FACTORY RA AL-IKHWAN' }}
+                {{ $settings['tefa_title'] ?? 'TEACHING FACTORY RA & KOBER AL-IKHWAN' }}
             </h2>
             
             <div class="text-slate-600 text-base md:text-xl leading-relaxed font-inter text-justify space-y-6">

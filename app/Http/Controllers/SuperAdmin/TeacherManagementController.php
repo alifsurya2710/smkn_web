@@ -37,6 +37,8 @@ class TeacherManagementController extends Controller
             'rank' => 'nullable|string|max:255',
             'position' => 'nullable|string|max:255',
             'subject' => 'nullable|string|max:255',
+            'quote' => 'nullable|string|max:500',
+            'bio' => 'nullable|string',
             'photo' => 'nullable|image|max:2048',
             'is_management' => 'boolean',
         ]);
@@ -63,6 +65,8 @@ class TeacherManagementController extends Controller
             'rank' => 'nullable|string|max:255',
             'position' => 'nullable|string|max:255',
             'subject' => 'nullable|string|max:255',
+            'quote' => 'nullable|string|max:500',
+            'bio' => 'nullable|string',
             'photo' => 'nullable|image|max:2048',
             'is_management' => 'boolean',
         ]);

@@ -18,7 +18,7 @@
         
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="max-w-3xl">
-                <h6 class="text-green-400 font-bold uppercase tracking-[0.3em] text-[10px] mb-4">RA AL-IKHWAN</h6>
+                <h6 class="text-green-400 font-bold uppercase tracking-[0.3em] text-[10px] mb-4">RA & KOBER AL-IKHWAN</h6>
                 <h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-tight mb-8">
                     Media Album <br/> &amp; <span style="color:#4ade80;font-style:italic;">Galeri</span>
                 </h1>
@@ -89,7 +89,7 @@
                     </span>
                     Youtube Timeline
                 </h2>
-                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-4 ml-16">Eksplorasi kegiatan sekolah melalui lensa video resmi RA AL-IKHWAN.</p>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] mt-4 ml-16">Eksplorasi kegiatan sekolah melalui lensa video resmi RA & KOBER AL-IKHWAN.</p>
             </div>
             
             <a href="https://youtube.com/@smkn1katapang" target="_blank" class="hidden md:flex items-center gap-3 px-6 py-3 bg-white border border-slate-200 rounded-2xl text-[10px] font-black uppercase tracking-widest text-slate-600 hover:text-red-600 hover:border-red-600 transition-all shadow-sm">

@@ -1,4 +1,4 @@
-ï»¿@extends('layouts.dashboard')
+@extends('layouts.dashboard')
 
 @section('title', 'Background Halaman Login')
 
@@ -44,7 +44,7 @@
                  id="preview-img">
             <div class="absolute inset-0 bg-gradient-to-br from-[#0D2461]/40 to-slate-900/60"></div>
             <div class="absolute bottom-4 left-4 text-white">
-                <p class="text-xs font-bold uppercase tracking-widest opacity-70">RA AL-IKHWAN</p>
+                <p class="text-xs font-bold uppercase tracking-widest opacity-70">RA & KOBER AL-IKHWAN</p>
                 <p class="text-2xl font-black mt-1">Tampilan Login</p>
             </div>
             {{-- Badge default --}}
@@ -82,8 +82,8 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                 </svg>
                                 <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Klik untuk pilih gambar</p>
-                                <p class="text-xs text-slate-400 mt-1">JPG, PNG, WEBP â€” Maks. 5MB</p>
-                                <p class="text-xs text-slate-400">Rekomendasi: 1200 Ã— 1800px (portrait)</p>
+                                <p class="text-xs text-slate-400 mt-1">JPG, PNG, WEBP — Maks. 5MB</p>
+                                <p class="text-xs text-slate-400">Rekomendasi: 1200 × 1800px (portrait)</p>
                             </div>
                             <div x-show="previewUrl" x-cloak class="relative">
                                 <img :src="previewUrl" class="w-full h-48 object-cover rounded-lg" alt="Preview">

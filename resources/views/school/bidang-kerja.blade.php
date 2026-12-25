@@ -1,4 +1,4 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', $title)
 
@@ -34,7 +34,7 @@
                 <div class="text-green-700 font-bold tracking-[0.2em] uppercase text-xs mb-4">Industrial Link & Match</div>
                 <h2 class="text-3xl md:text-5xl font-black text-[#0D2461] mb-8 font-outfit uppercase leading-tight tracking-tight">Sinergi Dunia Pendidikan & <span class="text-green-700">Industri</span></h2>
                 <div class="prose prose-lg text-gray-600 font-inter leading-relaxed max-w-xl">
-                    Hubungan Industri SMK Negeri 1 Katapang berfokus pada penyelarasan kurikulum sekolah dengan kebutuhan industri modern (Link and Match). Kami menjalin kerja sama strategis untuk memastikan setiap lulusan memiliki kompetensi yang relevan dan siap kerja.
+                    Kemitraan dan Bidang Kerja RA &amp; KOBER AL-IKHWAN berfokus pada kolaborasi aktif dengan lingkungan pendidikan, yayasan, serta mitra terkait untuk mendukung pembelajaran anak usia dini yang bermutu, islami, dan berkarakter.
                 </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" data-aos="fade-left">

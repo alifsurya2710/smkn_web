@@ -1,4 +1,4 @@
-﻿<x-guest-layout>
+<x-guest-layout>
     <style>
         @keyframes gradient-bg {
             0% { background-position: 0% 50%; }
@@ -27,13 +27,13 @@
                 @php $authBg = \App\Models\Setting::getByKey('auth_hero_image', 'images/hero-login.jpg'); @endphp
                 <img src="{{ str_starts_with($authBg, 'images/') ? asset($authBg) : asset('storage/' . $authBg) }}"
                      class="h-full w-full object-cover object-center filter brightness-[0.55]"
-                     alt="RA AL-IKHWAN">
+                     alt="RA & KOBER AL-IKHWAN">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#0D2461]/50 via-indigo-800/30 to-slate-900/70 mix-blend-multiply animate-gradient-bg"></div>
             </div>
 
             <div class="relative z-10 w-full flex flex-col justify-between p-12 lg:p-16 text-white h-full">
                 <div>
-                    <span class="text-[13px] font-bold tracking-widest uppercase opacity-90 drop-shadow-sm">RA AL-IKHWAN</span>
+                    <span class="text-[13px] font-bold tracking-widest uppercase opacity-90 drop-shadow-sm">RA & KOBER AL-IKHWAN</span>
                 </div>
 
                 <div class="max-w-xl pb-32">
@@ -55,7 +55,7 @@
                 </div>
 
                 <div class="text-[11px] font-medium opacity-60 tracking-wide">
-                    &copy; {{ date('Y') }} RA AL-IKHWAN
+                    &copy; {{ date('Y') }} RA & KOBER AL-IKHWAN
                 </div>
             </div>
         </div>
@@ -69,7 +69,7 @@
                     {{-- Logo --}}
                     <div class="w-20 h-20 flex items-center justify-center overflow-hidden drop-shadow-lg transition-transform duration-300 hover:scale-105">
                         <img src="{{ asset('images/logo.png') }}"
-                             alt="Logo RA AL-IKHWAN" class="h-full w-auto object-contain">
+                             alt="Logo RA & KOBER AL-IKHWAN" class="h-full w-auto object-contain">
                     </div>
                     <div>
                         <h2 class="text-[22px] font-bold text-slate-800 tracking-tight">Lupa Kata Sandi?</h2>

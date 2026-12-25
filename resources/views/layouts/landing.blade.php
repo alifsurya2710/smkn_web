@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>RA AL-IKHWAN - @yield('title', 'Welcome')</title>
+    <title>RA & KOBER AL-IKHWAN - @yield('title', 'Welcome')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
     <!-- Fonts -->
@@ -76,13 +76,99 @@
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900 overflow-x-hidden">
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-br from-[#0D2461] via-[#091b48] to-[#040e27] text-white transition-opacity duration-700 ease-out select-none">
+        <!-- Background Ambient Glow -->
+        <div class="absolute w-96 h-96 bg-green-500/15 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+        <div class="absolute -bottom-10 -right-10 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center px-6 max-w-lg">
+            <!-- Logo with Pulse Ring -->
+            <div class="relative mb-6">
+                <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-green-500 to-emerald-300 opacity-60 blur-md animate-pulse"></div>
+                <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-3 shadow-2xl flex items-center justify-center">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo RA & KOBER AL-IKHWAN" class="w-full h-full object-contain drop-shadow">
+                </div>
+            </div>
+
+            <!-- Welcome Text -->
+            <p class="text-xs sm:text-sm font-semibold tracking-[0.25em] text-emerald-300 uppercase mb-2">Selamat Datang di Website</p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold font-outfit text-white tracking-tight drop-shadow-md leading-tight">
+                RA/KOBER Al-Ikhwan
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-300 mt-2 max-w-xs sm:max-w-sm tracking-wide">
+                Membentuk Generasi Qur'ani, Cerdas, Ceria & Berakhlakul Karimah
+            </p>
+
+            <!-- Loading Spinner & Progress Line -->
+            <div class="mt-8 flex flex-col items-center gap-3">
+                <div class="w-48 sm:w-56 h-1.5 bg-white/10 rounded-full overflow-hidden p-0.5">
+                    <div class="h-full bg-gradient-to-r from-emerald-400 via-green-400 to-teal-300 rounded-full animate-[progress_1.8s_ease-in-out_infinite]"></div>
+                </div>
+                <span class="text-[10px] tracking-widest text-emerald-200/80 uppercase font-mono">Memuat Halaman...</span>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes progress {
+            0% { width: 0%; transform: translateX(-20%); }
+            50% { width: 80%; transform: translateX(10%); }
+            100% { width: 100%; transform: translateX(0%); }
+        }
+    </style>
+
+    <script>
+        (function() {
+            var splash = document.getElementById('splash-screen');
+            if (!splash) return;
+
+            // Pastikan splash screen HANYA muncul ketika user pertama kali mengklik / membuka website
+            if (sessionStorage.getItem('website_visited_splash')) {
+                splash.style.display = 'none';
+                return;
+            }
+
+            // Tandai sudah pernah muncul di sesi ini
+            sessionStorage.setItem('website_visited_splash', 'true');
+
+            function hideSplash() {
+                splash.style.opacity = '0';
+                splash.style.pointerEvents = 'none';
+                setTimeout(function() {
+                    splash.style.display = 'none';
+                }, 700);
+            }
+
+            // Hilangkan splash setelah halaman selesai dimuat atau minimal 1.4 detik
+            var minTimePassed = false;
+            var pageLoaded = (document.readyState === 'complete');
+
+            setTimeout(function() {
+                minTimePassed = true;
+                if (pageLoaded) hideSplash();
+            }, 1400);
+
+            if (pageLoaded) {
+                // Already loaded
+            } else {
+                window.addEventListener('load', function() {
+                    pageLoaded = true;
+                    if (minTimePassed) hideSplash();
+                });
+            }
+
+            // Fallback timeout agar tidak pernah stuck
+            setTimeout(hideSplash, 3500);
+        })();
+    </script>
     <!-- Navbar -->
     <nav x-data="{ mobileMenuOpen: false }" class="absolute top-0 w-full z-50 bg-white border-b border-gray-100 shadow-sm">
         <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
                 <a href="{{ route('home') }}" class="flex-shrink-0 flex items-center gap-3">
-                    <img src="{{ asset('images/logo.png') }}" alt="Logo RA AL-IKHWAN" class="w-12 h-12 object-contain">
-                    <span class="text-lg sm:text-xl font-bold text-[#0D2461] font-outfit uppercase tracking-tight">RA AL-IKHWAN</span>
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo RA & KOBER AL-IKHWAN" class="w-12 h-12 object-contain">
+                    <span class="text-base sm:text-xl font-bold text-[#0D2461] font-outfit uppercase tracking-tight">RA &amp; KOBER AL-IKHWAN</span>
                 </a>
                 
                 <div class="hidden lg:flex items-center space-x-1">
@@ -201,7 +287,7 @@
                                 <div class="my-1 border-t border-gray-50"></div>
 
                                 {{-- Logout --}}
-                                <form method="POST" action="{{ route('logout') }}">
+                                <form method="POST" action="{{ route('logout') }}" onsubmit="showLogoutSplash(event, this)">
                                     @csrf
                                     <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-xl transition-colors">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
@@ -317,7 +403,7 @@
                                 <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                                 Dashboard
                             </a>
-                            <form method="POST" action="{{ route('logout') }}">
+                            <form method="POST" action="{{ route('logout') }}" onsubmit="showLogoutSplash(event, this)">
                                 @csrf
                                 <button type="submit" class="w-full flex items-center gap-3 px-4 py-3.5 text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
@@ -342,8 +428,8 @@
                 <!-- Brand -->
                 <div class="col-span-1">
                     <div class="flex items-center gap-3 mb-6">
-                            <img src="{{ asset('images/logo.png') }}" alt="Logo RA AL-IKHWAN" class="w-12 h-12 object-contain">
-                        <span class="text-xl font-bold font-outfit uppercase">RA AL-IKHWAN</span>
+                            <img src="{{ asset('images/logo.png') }}" alt="Logo RA & KOBER AL-IKHWAN" class="w-12 h-12 object-contain">
+                        <span class="text-lg sm:text-xl font-bold font-outfit uppercase">RA &amp; KOBER AL-IKHWAN</span>
                     </div>
                     <p class="text-[13px] text-gray-400 leading-relaxed font-inter mb-6">
                         Membangun masa depan cerah melalui pendidikan anak usia dini yang islami, berkualitas, dan berkarakter.
@@ -355,7 +441,7 @@
                         <a href="https://www.tiktok.com/@smkn1katapang" target="_blank" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-black transition-colors" title="TikTok">
                             <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.62 4.2 1.13 1.2 2.68 1.92 4.3 2.11v4.02c-1.7-.17-3.33-.87-4.63-1.99-.28-.24-.53-.5-.77-.77v7.58c.01 2.84-1.39 5.53-3.79 7.07-2.67 1.73-6.17 1.83-8.94.27-3.02-1.7-4.81-5.18-4.52-8.66.3-3.39 2.91-6.19 6.29-6.66 1.09-.15 2.19-.03 3.22.35v4.11c-.81-.43-1.72-.61-2.63-.5-1.57.19-2.92 1.25-3.44 2.76-.6 1.76.13 3.75 1.74 4.67.92.53 2.01.62 3 .24 1-.42 1.66-1.38 1.67-2.47V0h3.18z"/></svg>
                         </a>
-                        <a href="mailto:raalikhwancincin@gmail.com" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-green-600 transition-colors" title="Email">
+                        <a href="mailto:rakoberalikhwan@gmail.com" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-green-600 transition-colors" title="Email">
                             <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
                         </a>
                         <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-green-700 transition-colors" title="Facebook">
@@ -393,7 +479,7 @@
                         </li>
                         <li class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-green-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                            <a href="mailto:raalikhwancincin@gmail.com" class="hover:text-green-400">raalikhwancincin@gmail.com</a>
+                            <a href="mailto:rakoberalikhwan@gmail.com" class="hover:text-green-400">rakoberalikhwan@gmail.com</a>
                         </li>
                     </ul>
                 </div>
@@ -417,7 +503,7 @@
             
             <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[11px] font-inter text-gray-500 text-center md:text-left">
                 <div>
-                    <p>© {{ date('Y') }} RA AL-IKHWAN. Hak Cipta Dilindungi Undang-Undang.</p>
+                    <p>© {{ date('Y') }} RA &amp; KOBER AL-IKHWAN. Hak Cipta Dilindungi Undang-Undang.</p>
                     <p class="mt-1 text-gray-600">Developed by <a href="https://www.instagram.com/mochalifsurya/?__pwa=1#" target="_blank" rel="noopener noreferrer" class="text-gray-400 font-semibold hover:text-green-400 transition-colors">Moch Alif Surya Ramadhan</a></p>
                 </div>
                 <div class="flex items-center gap-4">
@@ -590,6 +676,53 @@
             }
         });
     })();
+    </script>
+    <!-- Splash Screen Logout -->
+    <div id="logout-splash" class="fixed inset-0 z-[99999] hidden flex flex-col items-center justify-center bg-gradient-to-br from-[#0D2461] via-[#091b48] to-[#040e27] text-white opacity-0 transition-opacity duration-500 select-none">
+        <div class="absolute w-96 h-96 bg-red-500/10 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
+        <div class="absolute w-80 h-80 bg-green-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center px-6 max-w-sm">
+            <div class="relative mb-5">
+                <div class="absolute -inset-2.5 rounded-full bg-gradient-to-tr from-green-500 to-amber-400 opacity-60 blur-md animate-pulse"></div>
+                <div class="relative w-20 h-20 rounded-full bg-white p-2.5 shadow-2xl flex items-center justify-center">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo RA & KOBER AL-IKHWAN" class="w-full h-full object-contain">
+                </div>
+            </div>
+
+            <p class="text-xs font-semibold tracking-[0.25em] text-emerald-300 uppercase mb-1.5">Sampai Jumpa Kembali</p>
+            <h2 class="text-xl sm:text-2xl font-black font-outfit text-white tracking-tight">
+                Sedang Keluar dari Sistem...
+            </h2>
+            <p class="text-[11px] text-slate-300 mt-2 tracking-wide leading-relaxed">
+                Terima kasih telah menggunakan portal <br><strong class="text-white">RA & KOBER AL-IKHWAN</strong>.
+            </p>
+
+            <div class="mt-6 flex flex-col items-center gap-2.5">
+                <div class="w-44 h-1.5 bg-white/10 rounded-full overflow-hidden p-0.5">
+                    <div class="h-full bg-gradient-to-r from-emerald-400 via-green-400 to-teal-300 rounded-full animate-[progress_1.2s_ease-in-out_infinite]"></div>
+                </div>
+                <span class="text-[10px] tracking-widest text-emerald-200/80 uppercase font-mono">Mengamankan Sesi Akun...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLogoutSplash(e, form) {
+            e.preventDefault();
+            var splash = document.getElementById('logout-splash');
+            if (splash) {
+                splash.classList.remove('hidden');
+                splash.classList.add('flex');
+                setTimeout(function() {
+                    splash.classList.remove('opacity-0');
+                    splash.classList.add('opacity-100');
+                }, 20);
+            }
+            setTimeout(function() {
+                form.submit();
+            }, 1200);
+        }
     </script>
 </body>
 </html>

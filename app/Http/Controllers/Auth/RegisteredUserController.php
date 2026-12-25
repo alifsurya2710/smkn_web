@@ -62,11 +62,13 @@ class RegisteredUserController extends Controller
             'no_telp' => $request->no_telp,
         ]);
 
-        $user->assignRole('guru');
+        \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'pendaftar']);
+        $user->assignRole('pendaftar');
 
         event(new Registered($user));
 
         Auth::login($user);
+        $request->session()->regenerate();
 
         return redirect(route('dashboard', absolute: false));
     }

@@ -32,7 +32,7 @@
                 <img src="{{ str_starts_with($authBg, 'images/') ? asset($authBg) : asset('storage/' . $authBg) }}"
                      class="h-full w-full object-cover object-center filter brightness-[0.55]"
                      style="image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges;"
-                     alt="RA AL-IKHWAN">
+                     alt="RA & KOBER AL-IKHWAN">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#0D2461]/50 via-indigo-800/30 to-slate-900/70 mix-blend-multiply animate-gradient-bg"></div>
             </div>
 
@@ -40,7 +40,7 @@
             <div class="relative z-10 w-full flex flex-col justify-between p-12 lg:p-16 text-white h-full">
                 {{-- Top Brand --}}
                 <div>
-                    <span class="text-[13px] font-bold tracking-widest uppercase opacity-90 drop-shadow-sm font-sans">RA AL-IKHWAN</span>
+                    <span class="text-[13px] font-bold tracking-widest uppercase opacity-90 drop-shadow-sm font-sans">RA & KOBER AL-IKHWAN</span>
                 </div>
 
                 {{-- Main Text --}}
@@ -50,13 +50,13 @@
                         <span class="block text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-green-700 to-indigo-600 animate-gradient-bg">Sekarang</span>
                     </h1>
                     <p class="text-[15px] opacity-[0.85] leading-relaxed font-medium mt-6 max-w-sm text-slate-100 translate-y-8 font-sans">
-                        "Buat akun untuk mengakses portal layanan pendidikan RA AL-IKHWAN"
+                        "Buat akun untuk mengakses portal layanan pendidikan RA & KOBER AL-IKHWAN"
                     </p>
                 </div>
 
                 {{-- Footer --}}
                 <div class="text-[11px] font-medium opacity-60 font-sans tracking-wide">
-                    &copy; {{ date('Y') }} RA AL-IKHWAN
+                    &copy; {{ date('Y') }} RA & KOBER AL-IKHWAN
                 </div>
             </div>
         </div>
@@ -70,10 +70,10 @@
                     {{-- Logo --}}
                     <div class="w-20 h-20 flex items-center justify-center overflow-hidden drop-shadow-lg transition-transform duration-300 hover:scale-105">
                         <img src="{{ asset('images/logo.png') }}"
-                             alt="Logo RA AL-IKHWAN" class="h-full w-auto object-contain">
+                             alt="Logo RA & KOBER AL-IKHWAN" class="h-full w-auto object-contain">
                     </div>
                     <h2 class="text-[22px] font-bold text-slate-800 tracking-tight font-sans">Pendaftaran Akun Guru</h2>
-                    <p class="text-xs text-slate-500 font-medium">Khusus Pengajar RA AL-IKHWAN</p>
+                    <p class="text-xs text-slate-500 font-medium">Khusus Pengajar RA & KOBER AL-IKHWAN</p>
                 </div>
 
                 <form method="POST" action="{{ route('register') }}" class="space-y-4 pt-1">

@@ -1,42 +1,42 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', $extra->name)
 
 @section('content')
 <div class="bg-[#0D2461] min-h-screen font-inter text-white overflow-hidden">
     <!-- HERO SECTION -->
-    <section class="relative h-screen flex items-center justify-center p-4">
+    <section class="relative min-h-[500px] md:h-screen flex items-center justify-center pt-28 pb-16 px-4">
         <!-- Background Image with Ken Burns Effect -->
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img src="{{ $extra->image_url }}" 
                  class="w-full h-full object-cover animate-soft-zoom opacity-50" 
                  alt="{{ $extra->name }}">
             <!-- Cinematic Overlays -->
-            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#0D2461]"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-[#0D2461]"></div>
         </div>
 
         <!-- Content -->
-        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-8">
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl" data-aos="fade-up">
-                <div class="inline-flex items-center gap-3 px-4 py-2 bg-green-600/20 backdrop-blur-md rounded-full border border-green-500/30 mb-8">
+                <div class="inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 sm:py-2 bg-green-600/20 backdrop-blur-md rounded-full border border-green-500/30 mb-4 sm:mb-8">
                     <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                    <span class="text-[10px] font-black uppercase tracking-[0.2em] text-green-400">{{ $extra->category }}</span>
+                    <span class="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-green-400">{{ $extra->category }}</span>
                 </div>
                 
-                <h1 class="text-6xl md:text-9xl font-black mb-6 font-outfit uppercase leading-none tracking-tighter">
-                    {{ explode(' ', $extra->name)[0] }}<span class="text-green-600">{{ count(explode(' ', $extra->name)) > 1 ? ' ' . implode(' ', array_slice(explode(' ', $extra->name), 1)) : '' }}</span>
+                <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-4 sm:mb-6 font-outfit uppercase leading-tight tracking-tight break-words">
+                    {{ explode(' ', $extra->name)[0] }}<span class="text-green-500">{{ count(explode(' ', $extra->name)) > 1 ? ' ' . implode(' ', array_slice(explode(' ', $extra->name), 1)) : '' }}</span>
                 </h1>
                 
-                <p class="text-xl md:text-2xl text-gray-300 font-medium leading-relaxed mb-12 max-w-2xl">
+                <p class="text-xs sm:text-base md:text-xl text-gray-200 font-medium leading-relaxed mb-6 sm:mb-12 max-w-2xl">
                     {{ $extra->description }}
                 </p>
 
-                <div class="flex flex-wrap gap-6">
-                    <a href="#about" class="px-10 py-5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-2xl shadow-2xl shadow-blue-600/30 transition-all transform hover:-translate-y-1 uppercase tracking-widest text-xs">Explore Club</a>
+                <div class="flex flex-wrap items-center gap-3 sm:gap-6">
+                    <a href="#about" class="px-6 sm:px-10 py-3.5 sm:py-5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl sm:rounded-2xl shadow-xl shadow-green-600/30 transition-all transform hover:-translate-y-1 uppercase tracking-wider text-[11px] sm:text-xs">Lihat Profil Kegiatan</a>
                     @if($extra->social_links)
                         @foreach($extra->social_links as $platform => $url)
-                            <a href="{{ $url }}" target="_blank" class="w-16 h-16 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl backdrop-blur-md transition-all">
-                                <i class="fab fa-{{ $platform }} text-xl"></i>
+                            <a href="{{ $url }}" target="_blank" class="w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl sm:rounded-2xl backdrop-blur-md transition-all">
+                                <i class="fab fa-{{ $platform }} text-base sm:text-xl"></i>
                             </a>
                         @endforeach
                     @endif
@@ -232,7 +232,7 @@
                             <a href="{{ route('extracurriculars.show', $other->slug) }}" class="text-[10px] font-black text-green-700 uppercase tracking-[0.3em] flex items-center gap-2 group-hover:gap-4 transition-all">
                                 EXPLORE <span class="text-xl leading-none">&rarr;</span>
                             </a>
-                            <span class="text-[8px] font-bold text-gray-300 uppercase tracking-widest uppercase">RA AL-IKHWAN</span>
+                            <span class="text-[8px] font-bold text-gray-300 uppercase tracking-widest uppercase">RA & KOBER AL-IKHWAN</span>
                         </div>
                     </div>
                 </div>

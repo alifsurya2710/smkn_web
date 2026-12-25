@@ -16,7 +16,7 @@ use App\Http\Controllers\StudentReportController;
 use App\Http\Controllers\ExtracurricularController;
 use App\Http\Controllers\ChatbotController;
 
-Route::post('/chat', [ChatbotController::class, 'sendMessage'])->name('chat.send');
+Route::post('/chat', [ChatbotController::class, 'sendMessage'])->name('chat.send')->middleware('throttle:20,1');
 
 use App\Http\Controllers\SuperAdmin\TeacherManagementController;
 use App\Http\Controllers\SuperAdmin\LandingSettingController;
@@ -44,19 +44,22 @@ Route::get('/ekstrakurikuler', [ExtracurricularController::class, 'index'])->nam
 Route::get('/ekstrakurikuler/{slug}', [ExtracurricularController::class, 'show'])->name('extracurriculars.show');
 Route::get('/guru-staff', [SchoolController::class, 'staff'])->name('staff.index');
 Route::get('/ppdb', [PpdbController::class, 'index'])->name('ppdb.index');
-Route::post('/ppdb/daftar', [PpdbController::class, 'store'])->name('ppdb.store')->middleware('auth');
-Route::post('/spmb/login', [App\Http\Controllers\SpmbAuthController::class, 'login'])->name('spmb.login');
-Route::post('/spmb/register', [App\Http\Controllers\SpmbAuthController::class, 'register'])->name('spmb.register');
-Route::get('/spmb/captcha', [App\Http\Controllers\SpmbAuthController::class, 'captcha'])->name('spmb.captcha');
+Route::post('/ppdb/daftar', [PpdbController::class, 'store'])->name('ppdb.store')->middleware(['auth', 'throttle:15,1']);
+Route::post('/spmb/login', [App\Http\Controllers\SpmbAuthController::class, 'login'])->name('spmb.login')->middleware('throttle:15,1');
+Route::post('/spmb/register', [App\Http\Controllers\SpmbAuthController::class, 'register'])->name('spmb.register')->middleware('throttle:10,1');
+Route::post('/spmb/forgot-password', [App\Http\Controllers\SpmbAuthController::class, 'forgotPassword'])->name('spmb.forgot_password')->middleware('throttle:5,1');
+Route::post('/spmb/reset-password', [App\Http\Controllers\SpmbAuthController::class, 'resetPassword'])->name('spmb.reset_password')->middleware('throttle:5,1');
+Route::get('/spmb/otp-status', [App\Http\Controllers\SpmbAuthController::class, 'checkOtpStatus'])->name('spmb.otp_status')->middleware('throttle:20,1');
+Route::get('/spmb/captcha', [App\Http\Controllers\SpmbAuthController::class, 'captcha'])->name('spmb.captcha')->middleware('throttle:60,1');
 Route::get('/prestasi', [AchievementController::class, 'indexPublic'])->name('prestasi.index');
 Route::get('/prestasi/{id}', [AchievementController::class, 'showPublic'])->name('prestasi.detail');
 
 // Testimonial Public Submission (AJAX)
-Route::post('/testimoni', [App\Http\Controllers\TestimoniController::class, 'store'])->name('testimoni.store');
+Route::post('/testimoni', [App\Http\Controllers\TestimoniController::class, 'store'])->name('testimoni.store')->middleware('throttle:5,1');
 
 // Public E-Rapor Routes (Search by Name & NISN)
 Route::get('/e-rapor', [StudentReportController::class, 'index'])->name('e-rapor');
-Route::post('/e-rapor/verify', [StudentReportController::class, 'verify'])->name('rapor.verify.post');
+Route::post('/e-rapor/verify', [StudentReportController::class, 'verify'])->name('rapor.verify.post')->middleware('throttle:6,1');
 Route::post('/e-rapor/logout', [StudentReportController::class, 'logoutRapor'])->name('rapor.logout');
 Route::get('/e-rapor/download/{report}', [StudentReportController::class, 'download'])->name('rapor.download')->middleware('signed');
 
@@ -72,14 +75,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
+    // Pendaftar / Murid Baru Routes (Cek Status & Edit Formulir SPMB)
+    Route::get('/pendaftar/formulir', [\App\Http\Controllers\PendaftarFormulirController::class, 'show'])->name('pendaftar.formulir.show');
+    Route::put('/pendaftar/formulir', [\App\Http\Controllers\PendaftarFormulirController::class, 'update'])->name('pendaftar.formulir.update');
+
     // Shared Content Management (Super Admin & Admin)
     Route::middleware('role:super_admin|super-admin|admin')->group(function () {
         // Data Pendaftaran SPMB (Verifikasi Berkas, Foto, Approve, Reject & Email)
+        Route::get('/super-admin/ppdb-applications/check-new', [\App\Http\Controllers\SuperAdmin\PpdbApplicationManagementController::class, 'checkNew'])->name('super_admin.ppdb_applications.check_new');
         Route::get('/super-admin/ppdb-applications/export', [\App\Http\Controllers\SuperAdmin\PpdbApplicationManagementController::class, 'export'])->name('super_admin.ppdb_applications.export');
         Route::post('/super-admin/ppdb-applications/import', [\App\Http\Controllers\SuperAdmin\PpdbApplicationManagementController::class, 'import'])->name('super_admin.ppdb_applications.import');
         Route::get('/super-admin/ppdb-applications', [\App\Http\Controllers\SuperAdmin\PpdbApplicationManagementController::class, 'index'])->name('super_admin.ppdb_applications.index');
         Route::get('/super-admin/ppdb-applications/{id}', [\App\Http\Controllers\SuperAdmin\PpdbApplicationManagementController::class, 'show'])->name('super_admin.ppdb_applications.show');
         Route::put('/super-admin/ppdb-applications/{id}/status', [\App\Http\Controllers\SuperAdmin\PpdbApplicationManagementController::class, 'updateStatus'])->name('super_admin.ppdb_applications.update_status');
+        Route::delete('/super-admin/ppdb-applications/{id}', [\App\Http\Controllers\SuperAdmin\PpdbApplicationManagementController::class, 'destroy'])->name('super_admin.ppdb_applications.destroy');
+
+        // PPDB CMS (Brosur & Banner RA & KOBER)
+        Route::get('/ppdb-settings', [App\Http\Controllers\SuperAdmin\PpdbSettingController::class, 'index'])->name('super_admin.ppdb_settings.index');
+        Route::post('/ppdb-settings', [App\Http\Controllers\SuperAdmin\PpdbSettingController::class, 'update'])->name('super_admin.ppdb_settings.update');
+
+        // PPDB Fee & Discount Settings (Biaya & Diskon Dhuafa)
+        Route::get('/ppdb-fee-settings', [App\Http\Controllers\SuperAdmin\PpdbSettingController::class, 'feeIndex'])->name('super_admin.ppdb_fee_settings.index');
+        Route::post('/ppdb-fee-settings', [App\Http\Controllers\SuperAdmin\PpdbSettingController::class, 'feeUpdate'])->name('super_admin.ppdb_fee_settings.update');
 
         Route::resource('/super-admin/jurusan', App\Http\Controllers\SuperAdmin\MajorManagementController::class)->names('super_admin.jurusan');
         Route::resource('/super-admin/prestasi-categories', PrestasiCategoryController::class)->names('super_admin.prestasi_categories');
@@ -224,6 +241,10 @@ require __DIR__.'/auth.php';
 
 // Social Login Routes
 Route::get('auth/{provider}/redirect', [App\Http\Controllers\Auth\SocialController::class, 'redirectToProvider'])
+    ->whereIn('provider', ['google', 'facebook', 'github'])
+    ->middleware('throttle:20,1')
     ->name('social.redirect');
 Route::get('auth/{provider}/callback', [App\Http\Controllers\Auth\SocialController::class, 'handleProviderCallback'])
+    ->whereIn('provider', ['google', 'facebook', 'github'])
+    ->middleware('throttle:20,1')
     ->name('social.callback');

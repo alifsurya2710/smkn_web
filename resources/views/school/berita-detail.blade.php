@@ -1,4 +1,4 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', 'Berita: ' . $post->title)
 
@@ -45,14 +45,14 @@
                     $firstParagraph = Str::limit(strip_tags($post->content), 200);
                     $remainingContent = Str::substr(strip_tags($post->content), 200) ?: 'Puji syukur, Drum Band Dharma Prada Parama bersama Liska.id kembali menorehkan prestasi dalam ajang Cimahi Campernik Sound Sport Competition tingkat Provinsi Jawa Barat dengan meraih Juara 3 Music Performance Divisi Senior Pianica. Prestasi ini menjadi kebanggaan tersendiri.
 
-                    Persiapan intensif telah dilakukan selama lebih dari enam bulan oleh tim RA AL-IKHWAN dalam menghadapi kompetisi tersebut. Melalui bimbingan dan latihan rutin, program pembinaan yang diterapkan terbukti efektif dalam mengasah kemampuan tim hingga berhasil meraih Juara 3 pada ajang bergengsi tersebut.
+                    Persiapan intensif telah dilakukan selama lebih dari enam bulan oleh tim RA & KOBER AL-IKHWAN dalam menghadapi kompetisi tersebut. Melalui bimbingan dan latihan rutin, program pembinaan yang diterapkan terbukti efektif dalam mengasah kemampuan tim hingga berhasil meraih Juara 3 pada ajang bergengsi tersebut.
                     
                     • Pelatihan intensif mingguan di ruang seni sekolah yang modern.
                     • Mentoring langsung oleh dosen dari universitas ternama.
                     • Simulasi ujian dengan standar kompetisi internasional.
                     • Dukungan psikologis untuk menjaga kesehatan mental siswa selama kompetisi.
                     
-                    Kepala sekolah Hendra Hermansah menyatakan bahwa prestasi ini menjadi bukti komitmen RA AL-IKHWAN dalam menciptakan lingkungan belajar yang kompetitif dan suportif. Ia menegaskan bahwa sekolah selalu mendorong siswa untuk berani bermimpi besar dan terus mengembangkan potensi terbaik mereka.';
+                    Kepala sekolah Hendra Hermansah menyatakan bahwa prestasi ini menjadi bukti komitmen RA & KOBER AL-IKHWAN dalam menciptakan lingkungan belajar yang kompetitif dan suportif. Ia menegaskan bahwa sekolah selalu mendorong siswa untuk berani bermimpi besar dan terus mengembangkan potensi terbaik mereka.';
                 @endphp
 
                 <div class="pl-4 border-l-4 border-[#16A34A] mb-8">
@@ -94,7 +94,7 @@
                     
                     <div class="flex gap-2 text-xs text-gray-500 font-medium">
                         <span class="hover:text-green-700 transition cursor-pointer">#{{ strtoupper($post->category) }}</span>
-                        <span class="hover:text-green-700 transition cursor-pointer">#SMKN1KATAPANG</span>
+                        <span class="hover:text-green-700 transition cursor-pointer">#RAALIKHWAN</span>
                         <span class="hover:text-green-700 transition cursor-pointer">#Prestasi</span>
                     </div>
                 </div>

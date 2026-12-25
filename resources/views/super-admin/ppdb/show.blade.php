@@ -44,6 +44,20 @@
                     STATUS: MENUNGGU VERIFIKASI
                 </span>
             @endif
+
+            <form method="POST" action="{{ route('super_admin.ppdb_applications.destroy', $application->id) }}" 
+                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus data pendaftaran {{ addslashes($application->full_name) }} ({{ $application->registration_number }})? Tindakan ini tidak dapat dibatalkan.');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" 
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition-colors shadow-sm"
+                        title="Hapus Data Pendaftaran">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                    <span>Hapus Data</span>
+                </button>
+            </form>
         </div>
     </div>
 
@@ -117,6 +131,21 @@
                     </div>
 
                     <div class="p-3.5 bg-slate-50 dark:bg-slate-700/50 rounded-xl">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Jenjang Pendidikan</span>
+                        <div class="mt-1">
+                            @if(($application->jenjang ?? 'ra') === 'kober')
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black uppercase bg-amber-100 text-amber-800">
+                                    KOBER AL-IKHWAN (Kelompok Bermain)
+                                </span>
+                            @else
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black uppercase bg-green-100 text-green-800">
+                                    RA & KOBER AL-IKHWAN (Raudhatul Athfal)
+                                </span>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 bg-slate-50 dark:bg-slate-700/50 rounded-xl">
                         <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Jalur & Kategori Pendaftaran</span>
                         @php
                             $badgeJalur = match($application->jalur_pendaftaran) {
@@ -125,11 +154,13 @@
                                 'prestasi' => 'bg-purple-100 text-purple-800',
                                 default => 'bg-blue-100 text-blue-800',
                             };
+                            $jenjangApp = $application->jenjang ?? 'ra';
+                            $dhuafaPercentApp = \App\Support\PpdbPricing::dhuafaDiscountPercent();
                             $labelJalur = match($application->jalur_pendaftaran) {
                                 'yatim' => 'Anak Yatim / Piatu (Gratis Rp 0)',
-                                'kurang_mampu' => 'Kurang Mampu (Rp 50.000)',
-                                'prestasi' => 'Berprestasi (Rp 100.000)',
-                                default => 'Reguler (Rp 150.000)',
+                                'kurang_mampu' => 'Dhuafa / Kurang Mampu (Diskon ' . $dhuafaPercentApp . '% - ' . \App\Support\PpdbPricing::format(\App\Support\PpdbPricing::dhuafa($jenjangApp)) . ')',
+                                'prestasi' => 'Berprestasi',
+                                default => 'Reguler / Normal (' . \App\Support\PpdbPricing::format(\App\Support\PpdbPricing::reguler($jenjangApp)) . ')',
                             };
                         @endphp
                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold {{ $badgeJalur }} mt-1">
@@ -250,11 +281,69 @@
                         </div>
                     </div>
 
-                    {{-- 4. Bukti Pembayaran Pendaftaran --}}
+                    {{-- 4. Surat Kematian Orang Tua (Khusus Jalur Yatim / Piatu) --}}
+                    @if($application->jalur_pendaftaran === 'yatim' || $application->surat_kematian)
+                    <div class="p-4 bg-emerald-50/70 dark:bg-emerald-950/20 rounded-2xl border-2 border-emerald-300 dark:border-emerald-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-emerald-900 dark:text-emerald-300">Surat Kematian Orang Tua</span>
+                                <span class="text-[10px] font-black uppercase tracking-wider bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded">Wajib Yatim</span>
+                            </div>
+                            @if($application->surat_kematian)
+                                <div class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-200 relative group cursor-pointer" @click="openImg('{{ asset('storage/' . $application->surat_kematian) }}')">
+                                    <img src="{{ asset('storage/' . $application->surat_kematian) }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Surat Kematian">
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white text-xs font-bold gap-1">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                                        Periksa Berkas
+                                    </div>
+                                </div>
+                                <div class="mt-2.5 flex items-center justify-between">
+                                    <a href="{{ asset('storage/' . $application->surat_kematian) }}" target="_blank" class="text-[11px] font-bold text-emerald-700 hover:underline">Buka di Tab Baru &rarr;</a>
+                                    <a href="{{ asset('storage/' . $application->surat_kematian) }}" download class="text-[11px] font-semibold text-slate-500 hover:text-slate-700">Unduh</a>
+                                </div>
+                            @else
+                                <div class="p-6 text-center text-red-500 bg-white rounded-xl border border-dashed border-red-300 text-xs font-bold">
+                                    Belum melampirkan Surat Kematian
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                    @endif
+
+                    {{-- 5. Bukti Foto Desil 1-4 (Khusus Jalur Dhuafa / Kurang Mampu) --}}
+                    @if($application->jalur_pendaftaran === 'kurang_mampu' || $application->foto_desil)
+                    <div class="p-4 bg-amber-50/70 dark:bg-amber-950/20 rounded-2xl border-2 border-amber-300 dark:border-amber-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold text-amber-900 dark:text-amber-300">Bukti Foto Desil 1-4</span>
+                                <span class="text-[10px] font-black uppercase tracking-wider bg-amber-200 text-amber-900 px-2 py-0.5 rounded">Wajib Dhuafa</span>
+                            </div>
+                            @if($application->foto_desil)
+                                <div class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-200 relative group cursor-pointer" @click="openImg('{{ asset('storage/' . $application->foto_desil) }}')">
+                                    <img src="{{ asset('storage/' . $application->foto_desil) }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Bukti Desil">
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white text-xs font-bold gap-1">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                                        Periksa Berkas
+                                    </div>
+                                </div>
+                                <div class="mt-2.5 flex items-center justify-between">
+                                    <a href="{{ asset('storage/' . $application->foto_desil) }}" target="_blank" class="text-[11px] font-bold text-amber-700 hover:underline">Buka di Tab Baru &rarr;</a>
+                                    <a href="{{ asset('storage/' . $application->foto_desil) }}" download class="text-[11px] font-semibold text-slate-500 hover:text-slate-700">Unduh</a>
+                                </div>
+                            @else
+                                <div class="p-6 text-center text-red-500 bg-white rounded-xl border border-dashed border-red-300 text-xs font-bold">
+                                    Belum melampirkan bukti Desil 1-4
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                    @endif
+
+                    {{-- 6. Bukti Pembayaran Pendaftaran --}}
                     <div class="p-4 bg-emerald-50/70 dark:bg-emerald-900/20 rounded-2xl border border-emerald-200 dark:border-emerald-800 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-bold text-emerald-900 dark:text-emerald-300">4. Bukti Transfer Pembayaran</span>
+                                <span class="text-xs font-bold text-emerald-900 dark:text-emerald-300">Bukti Transfer Pembayaran</span>
                                 <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full uppercase tracking-wider">Transfer BRI</span>
                             </div>
                             @if($application->bukti_transfer)
@@ -268,6 +357,11 @@
                                 <div class="mt-2.5 flex items-center justify-between">
                                     <a href="{{ asset('storage/' . $application->bukti_transfer) }}" target="_blank" class="text-[11px] font-bold text-emerald-700 hover:underline">Buka di Tab Baru &rarr;</a>
                                     <a href="{{ asset('storage/' . $application->bukti_transfer) }}" download class="text-[11px] font-semibold text-slate-500 hover:text-slate-700">Unduh</a>
+                                </div>
+                            @elseif($application->jalur_pendaftaran === 'yatim')
+                                <div class="p-6 text-center bg-white rounded-xl border border-dashed border-emerald-300">
+                                    <span class="text-xs font-bold text-emerald-700">Jalur Anak Yatim / Piatu — Bebas Biaya</span>
+                                    <span class="block text-[11px] text-slate-400 mt-1">Tidak perlu bukti pembayaran (Gratis / Rp 0).</span>
                                 </div>
                             @else
                                 <div class="p-6 text-center text-slate-400 bg-white rounded-xl border border-dashed border-slate-300">

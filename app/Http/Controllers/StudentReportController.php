@@ -37,27 +37,51 @@ class StudentReportController extends Controller
     public function verify(Request $request)
     {
         $request->validate([
-            'username' => 'required', // This is Name
-            'nisn' => 'required',
+            'username' => 'required|string|max:255',
+            'nisn'     => 'required|string|max:30',
         ]);
 
-        // Look for any report that matches this NISN and Name
-        $has_report = StudentReport::where('nisn', $request->nisn)
-            ->where('nama', 'LIKE', '%' . $request->username . '%')
-            ->exists();
+        $inputName = mb_strtolower(trim($request->username));
+        $inputNisn = trim($request->nisn);
+        $throttleKey = 'erapor_verify|' . $request->ip() . '|' . sha1($inputNisn);
 
-        // Also check if they exist as a registered User
-        $user = User::where('nisn', $request->nisn)
-            ->where('name', 'LIKE', '%' . $request->username . '%')
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = \Illuminate\Support\Facades\RateLimiter::availableIn($throttleKey);
+            return back()->with('error', "Terlalu banyak percobaan verifikasi yang gagal. Silakan tunggu {$seconds} detik sebelum mencoba kembali.");
+        }
+
+        // Cari laporan rapor dengan NISN dan nama lengkap yang cocok persis (case-insensitive)
+        $report = StudentReport::where('nisn', $inputNisn)
+            ->whereRaw('LOWER(TRIM(nama)) = ?', [$inputName])
+            ->first();
+
+        // Cari juga apakah ada User siswa yang terdaftar dengan nama persis (case-insensitive)
+        $user = User::where('nisn', $inputNisn)
+            ->whereRaw('LOWER(TRIM(name)) = ?', [$inputName])
             ->role('siswa')
             ->first();
-        
-        if ($has_report || $user) {
-            session(['rapor_verified' => true]);
-            session(['rapor_student_nisn' => $request->nisn]);
-            session(['rapor_student_name' => $request->username]);
+
+        if ($report || $user) {
+            \Illuminate\Support\Facades\RateLimiter::clear($throttleKey);
+            $request->session()->regenerate();
+
+            $studentName = $report ? $report->nama : $user->name;
+            $studentNisn = $report ? $report->nisn : $user->nisn;
+            $studentId   = $report ? ($report->student_id ?? null) : $user->id;
+
+            session([
+                'rapor_verified'     => true,
+                'rapor_student_nisn' => $studentNisn,
+                'rapor_student_name' => $studentName,
+                'rapor_nisn'         => $studentNisn,
+                'rapor_username'     => $studentName,
+                'rapor_student_id'   => $studentId,
+            ]);
+
             return redirect()->route('e-rapor');
         }
+
+        \Illuminate\Support\Facades\RateLimiter::hit($throttleKey, 300);
 
         return back()->with('error', 'Data verifikasi tidak cocok. Silakan cek Nama Lengkap dan NISN Anda.');
     }
@@ -103,12 +127,14 @@ class StudentReportController extends Controller
 
     public function download(StudentReport $report)
     {
-        // Allow if super_admin/admin OR if session matches
-        $is_admin = Auth::check() && Auth::user()->hasRole(['super_admin', 'admin']);
-        $is_owner = session('rapor_student_id') == $report->student_id;
+        // Izinkan jika super_admin, admin, guru, ATAU sesi siswa terverifikasi cocok dengan NISN rapor
+        $isAdminOrGuru = Auth::check() && Auth::user()->hasRole(['super_admin', 'super-admin', 'admin', 'guru']);
+        $sessionNisn = session('rapor_student_nisn');
+        $isOwnerBySession = session('rapor_verified') && $sessionNisn && ($sessionNisn === $report->nisn);
+        $isOwnerById = session('rapor_student_id') && ($sessionNisn === $report->nisn || session('rapor_student_id') == $report->student_id);
 
-        if (!$is_admin && !$is_owner) {
-            abort(403, 'Akses tidak sah.');
+        if (!$isAdminOrGuru && !$isOwnerBySession && !$isOwnerById) {
+            abort(403, 'Akses ditolak. Anda tidak memiliki izin untuk mengunduh dokumen rapor ini.');
         }
 
         if (!request()->hasValidSignature()) {

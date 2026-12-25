@@ -7,7 +7,7 @@
     <div class="sm:flex sm:items-center">
         <div class="sm:flex-auto">
             <h1 class="text-2xl font-semibold text-slate-900">Kelola Kelas</h1>
-            <p class="mt-2 text-sm text-slate-700">Daftar semua kelompok belajar / kelas yang tersedia di RA AL-IKHWAN.</p>
+            <p class="mt-2 text-sm text-slate-700">Daftar semua kelompok belajar / kelas yang tersedia di RA & KOBER AL-IKHWAN.</p>
         </div>
         <div class="mt-4 sm:ml-16 sm:mt-0 sm:flex-none">
             <a href="{{ route('super_admin.jurusan.create') }}" class="block rounded-md bg-green-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-green-500 transition-all">Tambah Kelas</a>

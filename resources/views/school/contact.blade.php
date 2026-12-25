@@ -1,4 +1,4 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', 'Hubungi Kami')
 
@@ -9,7 +9,7 @@
     <section class="relative bg-[#0D2461] text-white pt-40 pb-32 overflow-hidden">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
-             <img src="{{ asset('images/school-building.jpg') }}" alt="RA AL-IKHWAN Building" class="w-full h-full object-cover opacity-40">
+             <img src="{{ asset('images/school-building.jpg') }}" alt="RA & KOBER AL-IKHWAN Building" class="w-full h-full object-cover opacity-40">
              <div class="absolute inset-0 bg-[#0D2461]/60 blend-multiply"></div>
         </div>
 
@@ -62,7 +62,7 @@
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 </div>
                 <h3 class="font-bold text-gray-900 mb-1">Email Kami</h3>
-                <a href="mailto:raalikhwancincin@gmail.com" class="text-sm text-gray-500 hover:text-green-700 transition-colors">raalikhwancincin@gmail.com</a>
+                <a href="mailto:rakoberalikhwan@gmail.com" class="text-sm text-gray-500 hover:text-green-700 transition-colors">rakoberalikhwan@gmail.com</a>
             </div>
 
         </div>

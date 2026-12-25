@@ -43,7 +43,7 @@ class PostController extends Controller
         $post = new Post();
         $post->title = $request->title;
         $post->slug = Str::slug($request->title) . '-' . time();
-        $post->content = $request->content;
+        $post->content = \App\Support\HtmlSanitizer::clean($request->content);
         $post->category = $request->category ?? 'news';
         $post->author_id = Auth::id();
         $post->major_id = $request->major_id;
@@ -82,9 +82,10 @@ class PostController extends Controller
         }
 
         if ($search) {
-            $query->where(function($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('content', 'like', "%{$search}%");
+            $escapedSearch = addcslashes($search, '%_\\');
+            $query->where(function($q) use ($escapedSearch) {
+                $q->where('title', 'like', "%{$escapedSearch}%")
+                  ->orWhere('content', 'like', "%{$escapedSearch}%");
             });
         }
         
@@ -141,7 +142,7 @@ class PostController extends Controller
         ]);
 
         $post->title = $request->title;
-        $post->content = $request->content;
+        $post->content = \App\Support\HtmlSanitizer::clean($request->content);
         $post->category = $request->category ?? $post->category;
         $post->major_id = $request->major_id;
         $post->quote = $request->quote;

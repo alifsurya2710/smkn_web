@@ -1,4 +1,4 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', $album->title . ' - Galeri')
 
@@ -20,7 +20,7 @@
                     </div>
                     <h1 class="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-8">{{ $album->title }}</h1>
                     <p class="text-slate-500 text-lg md:text-xl font-medium leading-relaxed">
-                        {{ $album->description ?? 'Menampilan dokumentasi kegiatan dari album ' . $album->title . ' RA AL-IKHWAN.' }}
+                        {{ $album->description ?? 'Menampilan dokumentasi kegiatan dari album ' . $album->title . ' RA & KOBER AL-IKHWAN.' }}
                     </p>
                 </div>
                 

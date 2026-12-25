@@ -5,7 +5,7 @@
 @section('content')
 <div class="bg-gray-50 min-h-screen font-inter overflow-hidden">
     <!-- HERO SECTION -->
-    <div class="relative h-[55vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+    <div class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 md:h-[55vh] md:min-h-[480px] flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 z-0">
             <!-- School Gate Image from Mockup or dynamic from settings -->
             @php
@@ -13,36 +13,39 @@
                 $heroTitle = \App\Models\Setting::getByKey('extracurricular_hero_title', 'Ekstrakurikuler');
                 $heroDesc = \App\Models\Setting::getByKey('extracurricular_hero_description', 'Temukan bakat Anda, pelajari keahlian baru, dan ciptakan kenangan bersama beragam organisasi siswa kami.');
             @endphp
-            <img src="{{ $heroImage ? asset('storage/' . $heroImage) : 'https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=2000' }}" class="w-full h-full object-cover" alt="RA AL-IKHWAN Gate">
-            <div class="absolute inset-0 bg-[#0D2461]/60 backdrop-blur-[1px]"></div>
+            <img src="{{ $heroImage ? asset('storage/' . $heroImage) : 'https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=2000' }}" class="w-full h-full object-cover" alt="RA & KOBER AL-IKHWAN Gate">
+            <div class="absolute inset-0 bg-[#0D2461]/70 backdrop-blur-[1px]"></div>
         </div>
-        <div class="relative z-10 text-center px-4 max-w-4xl space-y-6" data-aos="zoom-in">
-            <h1 class="text-5xl md:text-8xl font-extrabold text-white tracking-tight font-outfit uppercase">{{ $heroTitle }}</h1>
-            <p class="text-lg md:text-xl text-white/80 leading-relaxed font-medium max-w-2xl mx-auto">
+        <div class="relative z-10 text-center px-4 max-w-4xl space-y-4 sm:space-y-6" data-aos="zoom-in">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold uppercase tracking-widest mb-1">
+                <span>Kegiatan Siswa</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl md:text-7xl font-extrabold text-white tracking-tight font-outfit uppercase break-words leading-tight">{{ $heroTitle }}</h1>
+            <p class="text-xs sm:text-base md:text-lg text-white/90 leading-relaxed font-normal max-w-2xl mx-auto px-2">
                 {{ $heroDesc }}
             </p>
         </div>
     </div>
 
     <!-- SEARCH & FILTER BAR -->
-    <div class="max-w-6xl mx-auto px-4 -mt-12 relative z-20" data-aos="fade-up" data-aos-delay="200">
-        <div class="bg-white rounded-[2rem] shadow-2xl p-3 flex flex-col lg:flex-row items-center gap-4 border border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 -mt-6 sm:-mt-10 md:-mt-12 relative z-20" data-aos="fade-up" data-aos-delay="200">
+        <div class="bg-white rounded-2xl sm:rounded-[2rem] shadow-xl p-2.5 sm:p-3 flex flex-col lg:flex-row items-center gap-3 sm:gap-4 border border-gray-100">
             <!-- Search -->
             <div class="flex-1 w-full relative">
-                <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
-                    <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                <div class="absolute inset-y-0 left-0 pl-4 sm:pl-6 flex items-center pointer-events-none">
+                    <svg class="h-4 w-4 sm:h-5 sm:w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                 </div>
                 <input type="text" id="extraSearch" placeholder="Cari ekskul (misal: Futsal, Drumband...)" 
-                       class="block w-full pl-14 pr-6 py-5 border-none focus:ring-0 text-gray-700 placeholder-gray-400 font-medium rounded-2xl">
+                       class="block w-full pl-11 sm:pl-14 pr-4 sm:pr-6 py-3.5 sm:py-5 border-none focus:ring-0 text-gray-700 placeholder-gray-400 text-xs sm:text-sm font-medium rounded-xl sm:rounded-2xl">
             </div>
             
             <!-- Category Tabs -->
-            <div class="flex flex-wrap items-center justify-center gap-2 p-1">
-                <button class="category-btn active px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-[0.2em] transition-all bg-[#0D2461] text-white shadow-lg cursor-pointer" data-category="all">Semua Kegiatan</button>
-                <button class="category-btn px-6 py-3 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transition-all text-gray-500 hover:bg-gray-50 cursor-pointer" data-category="Sports">Olahraga</button>
-                <button class="category-btn px-6 py-3 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transition-all text-gray-500 hover:bg-gray-50 cursor-pointer" data-category="Arts & Culture">Seni & Budaya</button>
-                <button class="category-btn px-6 py-3 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transition-all text-gray-500 hover:bg-gray-50 cursor-pointer" data-category="Academic">Akademik</button>
-                <button class="category-btn px-6 py-3 rounded-xl text-[10px] font-bold uppercase tracking-[0.2em] transition-all text-gray-500 hover:bg-gray-50 cursor-pointer" data-category="Religious">Religius</button>
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1 w-full lg:w-auto">
+                <button class="category-btn active px-3.5 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl text-[9px] sm:text-[10px] font-black uppercase tracking-wider sm:tracking-[0.2em] transition-all bg-[#0D2461] text-white shadow-md cursor-pointer" data-category="all">Semua</button>
+                <button class="category-btn px-3.5 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-[0.2em] transition-all text-gray-500 hover:bg-gray-50 cursor-pointer" data-category="Sports">Olahraga</button>
+                <button class="category-btn px-3.5 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-[0.2em] transition-all text-gray-500 hover:bg-gray-50 cursor-pointer" data-category="Arts & Culture">Seni & Budaya</button>
+                <button class="category-btn px-3.5 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-[0.2em] transition-all text-gray-500 hover:bg-gray-50 cursor-pointer" data-category="Academic">Akademik</button>
+                <button class="category-btn px-3.5 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl text-[9px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-[0.2em] transition-all text-gray-500 hover:bg-gray-50 cursor-pointer" data-category="Religious">Religius</button>
             </div>
         </div>
     </div>
@@ -58,7 +61,7 @@
                 </svg>
             </div>
             <h3 class="text-2xl font-extrabold text-[#0D2461] mb-3 font-outfit">Belum Ada Kegiatan Ekskul</h3>
-            <p class="text-gray-400 max-w-sm font-medium">Data kegiatan ekstrakurikuler akan ditampilkan di sini setelah diisi oleh admin RA AL-IKHWAN.</p>
+            <p class="text-gray-400 max-w-sm font-medium">Data kegiatan ekstrakurikuler akan ditampilkan di sini setelah diisi oleh admin RA & KOBER AL-IKHWAN.</p>
         </div>
         @else
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16" id="extraGrid">

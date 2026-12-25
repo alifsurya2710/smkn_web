@@ -13,7 +13,7 @@
         <!-- Header Brand & Title -->
         <div class="text-center mb-8">
             <div class="w-16 h-16 rounded-2xl bg-white shadow-xl shadow-slate-200/60 p-2.5 mx-auto mb-4 border border-slate-100 flex items-center justify-center">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo RA AL-IKHWAN" class="w-full h-full object-contain">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo RA & KOBER AL-IKHWAN" class="w-full h-full object-contain">
             </div>
             <span class="inline-block py-1 px-3 rounded-full bg-green-100/80 text-green-800 text-[10px] font-bold uppercase tracking-widest mb-2 border border-green-200">
                 Layanan Akademik Digital

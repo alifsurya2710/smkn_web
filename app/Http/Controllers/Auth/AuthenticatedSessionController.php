@@ -31,6 +31,20 @@ class AuthenticatedSessionController extends Controller
 
         $user = Auth::user();
 
+        // Siapkan pesan dan nama role untuk Splash Screen Login
+        $roleName = $user->roles->first()->name ?? 'Pengguna';
+        $roleLabel = match($roleName) {
+            'super_admin', 'super-admin' => 'Super Admin',
+            'admin'     => 'Admin',
+            'guru'      => 'Guru',
+            'pendaftar' => 'Pendaftar / Murid Baru',
+            default     => 'Pengguna',
+        };
+
+        $request->session()->flash('show_login_splash', true);
+        $request->session()->flash('login_role_label', $roleLabel);
+        $request->session()->flash('login_user_name', $user->name);
+
         if ($user->hasRole(['super_admin', 'super-admin'])) {
             return redirect()->intended(route('super_admin.dashboard'));
         } elseif ($user->hasRole('admin')) {

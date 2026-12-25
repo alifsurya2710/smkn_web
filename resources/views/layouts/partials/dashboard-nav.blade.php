@@ -20,6 +20,16 @@
     </a>
 </li>
 
+@if($user->hasRole('pendaftar'))
+<li>
+    <a href="{{ route('pendaftar.formulir.show') }}" 
+       class="{{ request()->routeIs('pendaftar.formulir.*') ? 'bg-green-600 text-white shadow-lg shadow-green-600/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }} group flex gap-x-3 rounded-lg p-2.5 text-sm font-semibold leading-6 transition-all duration-200">
+        <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('pendaftar.formulir.*') ? 'text-white' : 'text-slate-500 group-hover:text-white' }}" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        Formulir SPMB
+    </a>
+</li>
+@endif
+
 @if($user->hasRole(['super_admin', 'super-admin', 'admin', 'editor']))
 <li>
     <a href="{{ route('home') }}" target="_blank"
@@ -65,28 +75,46 @@
     @php
         $pendingPpdbCount = \App\Models\PpdbApplication::where('status', 'pending')->count();
     @endphp
-    <li>
+    <li x-data="{
+        navPendingCount: {{ (int)$pendingPpdbCount }},
+        init() {
+            window.addEventListener('spmb-update', (e) => {
+                if (e.detail && typeof e.detail.pending_count !== 'undefined') {
+                    this.navPendingCount = e.detail.pending_count;
+                }
+            });
+        }
+    }">
         <a href="{{ route('super_admin.ppdb_applications.index') }}" class="{{ request()->routeIs('super_admin.ppdb_applications.*') ? 'bg-green-600 text-white shadow-lg shadow-blue-500/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }} group flex items-center justify-between rounded-lg p-2.5 text-sm font-semibold leading-6 transition-all duration-200">
             <div class="flex items-center gap-x-3">
                 <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('super_admin.ppdb_applications.*') ? 'text-white' : 'text-slate-500 group-hover:text-white' }}" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
                 <span>Pendaftar SPMB</span>
             </div>
-            @if($pendingPpdbCount > 0)
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white">
-                    {{ $pendingPpdbCount }}
-                </span>
-            @endif
+            <span x-show="navPendingCount > 0" 
+                  x-cloak
+                  class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white"
+                  x-text="navPendingCount">
+            </span>
         </a>
     </li>
 @endif
 
-@if($user->hasRole(['super_admin', 'super-admin']))
+@if($user->hasRole(['super_admin', 'super-admin', 'admin']))
     <li>
         <a href="{{ route('super_admin.ppdb_settings.index') }}" class="{{ request()->routeIs('super_admin.ppdb_settings.*') ? 'bg-green-600 text-white shadow-lg shadow-blue-500/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }} group flex gap-x-3 rounded-lg p-2.5 text-sm font-semibold leading-6 transition-all duration-200">
             <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('super_admin.ppdb_settings.*') ? 'text-white' : 'text-slate-500 group-hover:text-white' }}" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" /></svg>
             Banner & Brosur SPMB
         </a>
     </li>
+    <li>
+        <a href="{{ route('super_admin.ppdb_fee_settings.index') }}" class="{{ request()->routeIs('super_admin.ppdb_fee_settings.*') ? 'bg-green-600 text-white shadow-lg shadow-blue-500/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }} group flex gap-x-3 rounded-lg p-2.5 text-sm font-semibold leading-6 transition-all duration-200">
+            <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('super_admin.ppdb_fee_settings.*') ? 'text-white' : 'text-slate-500 group-hover:text-white' }}" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V13.5zm0 2.25h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25V18zm2.498-6.75h.007v.008h-.007v-.008zm0 2.25h.007v.008h-.007V13.5zm0 2.25h.007v.008h-.007v-.008zm0 2.25h.007v.008h-.007V18zm2.504-6.75h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V13.5zm0 2.25h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V18zm2.498-6.75h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V13.5zM8.25 6h7.5v2.25h-7.5V6zM12 2.25c-1.892 0-3.758.11-5.593.322C5.307 2.7 4.5 3.65 4.5 4.757V19.5a2.25 2.25 0 002.25 2.25h10.5a2.25 2.25 0 002.25-2.25V4.757c0-1.108-.806-2.057-1.907-2.185A48.507 48.507 0 0012 2.25z" /></svg>
+            Biaya & Diskon SPMB
+        </a>
+    </li>
+@endif
+
+@if($user->hasRole(['super_admin', 'super-admin']))
     <li>
         <a href="{{ route('super_admin.bidang_kerja_settings.index') }}" class="{{ request()->routeIs('super_admin.bidang_kerja_settings.*') ? 'bg-green-600 text-white shadow-lg shadow-blue-500/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white' }} group flex gap-x-3 rounded-lg p-2.5 text-sm font-semibold leading-6 transition-all duration-200">
             <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('super_admin.bidang_kerja_settings.*') ? 'text-white' : 'text-slate-500 group-hover:text-white' }}" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" /></svg>

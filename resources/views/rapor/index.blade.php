@@ -1,6 +1,6 @@
 @extends('layouts.landing')
 
-@section('title', 'E-Rapor Digital — RA AL-IKHWAN')
+@section('title', 'E-Rapor Digital — RA & KOBER AL-IKHWAN')
 
 @section('content')
 <div class="min-h-screen bg-slate-50 pt-28 pb-20 relative overflow-hidden">
@@ -18,14 +18,14 @@
             <div class="flex items-center gap-4">
                 {{-- Logo --}}
                 <div class="w-14 h-14 rounded-2xl bg-white shadow-xl shadow-slate-200/60 p-2 border border-slate-100 flex items-center justify-center shrink-0">
-                    <img src="{{ asset('images/logo.png') }}" alt="Logo RA AL-IKHWAN" class="w-full h-full object-contain">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo RA & KOBER AL-IKHWAN" class="w-full h-full object-contain">
                 </div>
                 <div>
                     <span class="inline-block py-0.5 px-2.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase tracking-widest border border-green-200 mb-1">
                         Layanan Akademik
                     </span>
                     <h1 class="text-xl sm:text-2xl font-black text-[#0D2461] leading-tight">E-Rapor Digital</h1>
-                    <p class="text-xs text-slate-500 mt-0.5">Laporan hasil belajar peserta didik RA AL-IKHWAN</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Laporan hasil belajar peserta didik RA & KOBER AL-IKHWAN</p>
                 </div>
             </div>
 

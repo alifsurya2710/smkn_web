@@ -1,4 +1,4 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', 'Berita & Artikel')
 
@@ -8,7 +8,7 @@
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div class="text-center max-w-3xl mx-auto">
             <h1 class="text-4xl md:text-5xl font-extrabold text-[#0D2461] mb-4 font-outfit uppercase">Portal Berita</h1>
-            <p class="text-lg text-gray-500 font-inter">Kumpulan informasi terkini, prestasi, event, dan pengumuman resmi dari RA AL-IKHWAN.</p>
+            <p class="text-lg text-gray-500 font-inter">Kumpulan informasi terkini, prestasi, event, dan pengumuman resmi dari RA & KOBER AL-IKHWAN.</p>
         </div>
     </div>
 
@@ -140,14 +140,6 @@
                     </ul>
                 </div>
 
-                <!-- Info Widget -->
-                <div class="bg-gradient-to-br from-[#0D2461] to-[#0D2461] rounded-2xl p-6 text-white text-center shadow-lg relative overflow-hidden">
-                    <div class="absolute top-0 right-0 transform translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
-                    <svg class="w-10 h-10 mx-auto text-green-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                    <h4 class="font-bold font-outfit text-lg mb-2">Punya Berita Menarik?</h4>
-                    <p class="text-sm text-gray-300 mb-6 font-inter leading-relaxed">Kirimkan artikel atau dokumentasi kegiatan untuk dimuat di portal resmi kami.</p>
-                    <a href="{{ route('contact') }}" class="inline-block bg-[#16A34A] hover:bg-yellow-500 text-[#0D2461] font-bold text-sm px-6 py-2.5 rounded-full transition-colors w-full">Kirim Redaksi</a>
-                </div>
             </aside>
 
         </div>

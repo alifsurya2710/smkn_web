@@ -24,6 +24,16 @@
                             <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Nama Lengkap & Gelar</label>
                             <input type="text" name="name" required class="w-full bg-slate-50 border-none rounded-2xl px-5 py-3.5 text-sm font-medium focus:ring-2 focus:ring-slate-900 transition-all" placeholder="Contoh: Budi Santoso, S.Pd., M.M">
                         </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Biografi Singkat (Kutipan/Pengantar)</label>
+                            <textarea name="quote" rows="3" class="w-full bg-slate-50 border-none rounded-2xl px-5 py-3.5 text-sm font-medium focus:ring-2 focus:ring-slate-900 transition-all" placeholder="Contoh: Ibu Siti Nurhayati merupakan sosok pendidik yang penuh kasih sayang, sabar, dan berdedikasi..."></textarea>
+                            <p class="mt-1 text-[10px] text-slate-400">Deskripsi ringkas yang tampil pada profil singkat / kartu guru.</p>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 ml-1">Biografi Lengkap</label>
+                            <textarea name="bio" rows="6" class="w-full bg-slate-50 border-none rounded-2xl px-5 py-3.5 text-sm font-medium focus:ring-2 focus:ring-slate-900 transition-all" placeholder="Tuliskan perjalanan, visi mengajar, latar belakang, dan dedikasi guru secara lengkap..."></textarea>
+                            <p class="mt-1 text-[10px] text-slate-400">Akan tampil secara mendalam ketika kartu profil guru diklik oleh pengunjung.</p>
+                        </div>
                     </div>
                 </div>
 

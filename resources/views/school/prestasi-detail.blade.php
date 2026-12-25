@@ -1,4 +1,4 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', $achievement->title)
 
@@ -24,7 +24,7 @@
             <div class="flex items-center gap-4 text-xs text-gray-400 font-bold uppercase tracking-widest font-inter">
                 <span>{{ $achievement->date ? $achievement->date->format('d M Y') : $achievement->year }}</span>
                 <span class="w-1.5 h-1.5 bg-gray-200 rounded-full"></span>
-                <span>RA AL-IKHWAN</span>
+                <span>RA & KOBER AL-IKHWAN</span>
             </div>
         </div>
 

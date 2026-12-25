@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Pendaftaran SPMB RA AL-IKHWAN</title>
+    <title>Status Pendaftaran SPMB RA & KOBER AL-IKHWAN</title>
 </head>
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 24px; color: #334155;">
     <div style="max-w: 600px; max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
         
         <!-- Header -->
         <div style="background: linear-gradient(135deg, #0D2461 0%, #15803d 100%); padding: 32px 24px; text-align: center; color: #ffffff;">
-            <h1 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase;">RA AL-IKHWAN</h1>
+            <h1 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; text-transform: uppercase;">RA & KOBER AL-IKHWAN</h1>
             <p style="margin: 6px 0 0 0; font-size: 13px; opacity: 0.9;">Seleksi Penerimaan Murid Baru (SPMB)</p>
         </div>
 
@@ -20,7 +20,7 @@
                 Yth. Bapak/Ibu <strong>{{ $application->parent_name ?? $application->user->name ?? 'Orang Tua / Wali' }}</strong>,
             </p>
             <p style="font-size: 14px; line-height: 1.6; color: #475569;">
-                Terima kasih telah mendaftarkan ananda <strong>{{ $application->full_name }}</strong> di RA AL-IKHWAN. Berikut adalah informasi hasil verifikasi pendaftaran:
+                Terima kasih telah mendaftarkan ananda <strong>{{ $application->full_name }}</strong> di RA & KOBER AL-IKHWAN. Berikut adalah informasi hasil verifikasi pendaftaran:
             </p>
 
             <!-- Card Status -->
@@ -72,11 +72,15 @@
                 <tr>
                     <td style="padding: 8px 0; color: #64748b; border-bottom: 1px solid #f1f5f9;">Jalur & Biaya Pendaftaran</td>
                     <td style="padding: 8px 0; font-weight: 600; color: #0f172a; border-bottom: 1px solid #f1f5f9;">
+                        @php
+                            $jalurJenjang  = $application->jenjang ?? 'ra';
+                            $dhuafaPercent = \App\Support\PpdbPricing::dhuafaDiscountPercent();
+                        @endphp
                         {{ match($application->jalur_pendaftaran) {
                             'yatim' => 'Anak Yatim / Piatu (Gratis Rp 0)',
-                            'kurang_mampu' => 'Kurang Mampu (Rp 50.000)',
-                            'prestasi' => 'Berprestasi (Rp 100.000)',
-                            default => 'Reguler (Rp 150.000)'
+                            'kurang_mampu' => 'Dhuafa / Kurang Mampu (Diskon ' . $dhuafaPercent . '% - ' . \App\Support\PpdbPricing::format(\App\Support\PpdbPricing::dhuafa($jalurJenjang)) . ')',
+                            'prestasi' => 'Berprestasi',
+                            default => 'Reguler (' . \App\Support\PpdbPricing::format(\App\Support\PpdbPricing::reguler($jalurJenjang)) . ')'
                         } }}
                     </td>
                 </tr>
@@ -95,13 +99,13 @@
             </table>
 
             <p style="font-size: 13px; line-height: 1.6; color: #64748b; margin-top: 28px;">
-                Jika memiliki pertanyaan lebih lanjut, Anda dapat membalas email ini atau menghubungi layanan administrasi RA AL-IKHWAN melalui nomor WhatsApp resmi panitia SPMB.
+                Jika memiliki pertanyaan lebih lanjut, Anda dapat membalas email ini atau menghubungi layanan administrasi RA & KOBER AL-IKHWAN melalui nomor WhatsApp resmi panitia SPMB.
             </p>
         </div>
 
         <!-- Footer -->
         <div style="background-color: #f8fafc; padding: 18px 24px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8;">
-            &copy; {{ date('Y') }} RA AL-IKHWAN Cingcin - Soreang. Seluruh hak cipta dilindungi.
+            &copy; {{ date('Y') }} RA & KOBER AL-IKHWAN Cingcin - Soreang. Seluruh hak cipta dilindungi.
         </div>
     </div>
 </body>

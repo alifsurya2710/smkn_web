@@ -181,13 +181,13 @@
                     @if($profile && $profile->principal_message)
                         {!! nl2br(e(Str::limit($profile->principal_message, 500))) !!}
                     @else
-                        <p class="mb-6">Selamat datang di platform digital resmi RA AL-IKHWAN. Kami berkomitmen penuh untuk menyelenggarakan sistem pendidikan yang berkarakter, unggul, dan berkualitas.</p>
+                        <p class="mb-6">Selamat datang di platform digital resmi RA & KOBER AL-IKHWAN. Kami berkomitmen penuh untuk menyelenggarakan sistem pendidikan yang berkarakter, unggul, dan berkualitas.</p>
                         <p>Fokus utama kami adalah pembentukan akhlak, kemandirian, dan kreativitas. Kami mengundang putra-putri terbaik bangsa untuk tumbuh dan berkembang bersama kami.</p>
                     @endif
                 </div>
                 <div>
                     <h4 class="text-xl font-extrabold text-gray-900 font-outfit uppercase">{{ $profile->principal_name ?? 'Arip Budiman Muslim, S.Pd.I.' }}</h4>
-                    <p class="text-gray-400 text-sm font-bold uppercase tracking-widest mt-1">{{ $profile->principal_title ?? 'Kepala Yayasan' }} RA AL-IKHWAN</p>
+                    <p class="text-gray-400 text-sm font-bold uppercase tracking-widest mt-1">{{ $profile->principal_title ?? 'Kepala Yayasan' }} RA & KOBER AL-IKHWAN</p>
                 </div>
             </div>
         </div>
@@ -283,7 +283,7 @@
                 <span class="text-xl font-bold text-gray-900">{{ number_format($averageRating, 1) }}</span>
                 <span class="text-gray-400">({{ $totalTestimoni }} Testimoni)</span>
             </div>
-            <p class="text-gray-400 max-w-2xl mx-auto font-inter text-lg">Bagikan pengalaman Anda selama berada di RA AL-IKHWAN.</p>
+            <p class="text-gray-400 max-w-2xl mx-auto font-inter text-lg">Bagikan pengalaman Anda selama berada di RA & KOBER AL-IKHWAN.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">

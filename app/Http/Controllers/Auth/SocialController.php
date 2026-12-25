@@ -18,6 +18,10 @@ class SocialController extends Controller
      */
     public function redirectToProvider($provider)
     {
+        if (!in_array($provider, ['google', 'facebook', 'github'], true)) {
+            abort(404);
+        }
+
         return Socialite::driver($provider)->redirect();
     }
 
@@ -26,6 +30,10 @@ class SocialController extends Controller
      */
     public function handleProviderCallback($provider)
     {
+        if (!in_array($provider, ['google', 'facebook', 'github'], true)) {
+            abort(404);
+        }
+
         try {
             $socialUser = Socialite::driver($provider)->user();
             
@@ -61,9 +69,10 @@ class SocialController extends Controller
                     'password' => null, // Making it nullable in migration, or set a dummy password
                 ]);
 
-                // Assign default role 'user'
+                // Assign default role 'pendaftar'
                 if ($user->exists) {
-                    $user->assignRole('user');
+                    \Spatie\Permission\Models\Role::firstOrCreate(['name' => 'pendaftar']);
+                    $user->assignRole('pendaftar');
                 }
             } else {
                 // Just update tokens
@@ -74,6 +83,7 @@ class SocialController extends Controller
             }
 
             Auth::login($user);
+            request()->session()->regenerate();
 
             return redirect()->route('dashboard')->with('success', 'Berhasil masuk menggunakan ' . ucfirst($provider));
 

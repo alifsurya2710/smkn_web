@@ -15,12 +15,14 @@ class PpdbApplicationsExport implements FromCollection, WithHeadings, WithMappin
     protected $status;
     protected $search;
     protected $jalur;
+    protected $jenjang;
 
-    public function __construct($status = null, $search = null, $jalur = null)
+    public function __construct($status = null, $search = null, $jalur = null, $jenjang = null)
     {
-        $this->status = $status;
-        $this->search = $search;
-        $this->jalur  = $jalur;
+        $this->status  = $status;
+        $this->search  = $search;
+        $this->jalur   = $jalur;
+        $this->jenjang = $jenjang;
     }
 
     /**
@@ -36,6 +38,10 @@ class PpdbApplicationsExport implements FromCollection, WithHeadings, WithMappin
 
         if ($this->jalur && $this->jalur !== 'all') {
             $query->where('jalur_pendaftaran', $this->jalur);
+        }
+
+        if ($this->jenjang && $this->jenjang !== 'all') {
+            $query->where('jenjang', $this->jenjang);
         }
 
         if ($this->search) {
@@ -59,9 +65,12 @@ class PpdbApplicationsExport implements FromCollection, WithHeadings, WithMappin
     {
         return [
             'No. Pendaftaran',
+            'Jenjang',
             'Nama Calon Murid',
             'Jalur Pendaftaran',
             'Biaya Pendaftaran',
+            'Status Bukti Pembayaran',
+            'Nilai Bukti Pembayaran',
             'Nama Orang Tua / Wali',
             'Nomor HP / WhatsApp',
             'Alamat Email',
@@ -87,15 +96,18 @@ class PpdbApplicationsExport implements FromCollection, WithHeadings, WithMappin
 
         $jalurText = match($app->jalur_pendaftaran) {
             'yatim'        => 'Anak Yatim / Piatu (Gratis)',
-            'kurang_mampu' => 'Kurang Mampu (Rp 50.000)',
-            'prestasi'     => 'Berprestasi (Rp 100.000)',
-            default        => 'Reguler (Rp 150.000)',
+            'kurang_mampu' => 'Dhuafa / Kurang Mampu (Diskon ' . \App\Support\PpdbPricing::dhuafaDiscountPercent() . '%)',
+            'prestasi'     => 'Berprestasi',
+            default        => 'Reguler',
         };
 
         return [
             $app->registration_number,
+            strtoupper($app->jenjang ?? 'ra'),
             $app->full_name,
             $jalurText,
+            $app->nominal_biaya ? 'Rp ' . number_format($app->nominal_biaya, 0, ',', '.') : 'Rp 0',
+            $app->bukti_transfer ? 'Sudah Diunggah' : 'Belum Diunggah',
             $app->nominal_biaya ? 'Rp ' . number_format($app->nominal_biaya, 0, ',', '.') : 'Rp 0',
             $app->parent_name ?? '-',
             $app->phone,

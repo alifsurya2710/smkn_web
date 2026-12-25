@@ -1,4 +1,4 @@
-﻿@extends('layouts.landing')
+@extends('layouts.landing')
 
 @section('title', 'Prestasi Siswa')
 
@@ -25,7 +25,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16" data-aos="fade-up">
             <div class="text-green-700 font-bold tracking-[0.2em] uppercase text-xs mb-3">Pencapaian Unggulan</div>
-            <h2 class="text-3xl md:text-5xl font-extrabold text-[#0D2461] font-outfit uppercase">Kebanggaan RA AL-IKHWAN</h2>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-[#0D2461] font-outfit uppercase">Kebanggaan RA & KOBER AL-IKHWAN</h2>
             <p class="mt-4 text-gray-500 max-w-2xl mx-auto font-inter">Berikut adalah daftar prestasi yang telah diraih oleh siswa-siswi terbaik kami dalam berbagai bidang kompetisi.</p>
         </div>
 

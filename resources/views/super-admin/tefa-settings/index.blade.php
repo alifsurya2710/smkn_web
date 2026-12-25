@@ -1,4 +1,4 @@
-﻿@extends('layouts.dashboard')
+@extends('layouts.dashboard')
 
 @section('title', 'Pengaturan Teaching Factory')
 
@@ -39,14 +39,14 @@
                     <div class="sm:col-span-3">
                         <label for="tefa_hero_subtitle" class="block text-sm font-medium leading-6 text-slate-900 font-semibold">Sub-judul Hero</label>
                         <div class="mt-2 text-green-700">
-                            <input type="text" name="tefa_hero_subtitle" id="tefa_hero_subtitle" value="{{ $settings['tefa_hero_subtitle'] ?? 'RA AL-IKHWAN' }}" class="block w-full rounded-md border-0 py-1.5 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:text-sm sm:leading-6">
+                            <input type="text" name="tefa_hero_subtitle" id="tefa_hero_subtitle" value="{{ $settings['tefa_hero_subtitle'] ?? 'RA & KOBER AL-IKHWAN' }}" class="block w-full rounded-md border-0 py-1.5 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:text-sm sm:leading-6">
                         </div>
                     </div>
 
                     <div class="sm:col-span-full">
                         <label for="tefa_title" class="block text-sm font-medium leading-6 text-slate-900 font-semibold">Judul di Bawah Hero (Body)</label>
                         <div class="mt-2">
-                            <input type="text" name="tefa_title" id="tefa_title" value="{{ $settings['tefa_title'] ?? 'TEACHING FACTORY RA AL-IKHWAN' }}" class="block w-full rounded-md border-0 py-1.5 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:text-sm sm:leading-6">
+                            <input type="text" name="tefa_title" id="tefa_title" value="{{ $settings['tefa_title'] ?? 'TEACHING FACTORY RA & KOBER AL-IKHWAN' }}" class="block w-full rounded-md border-0 py-1.5 text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 focus:ring-2 focus:ring-inset focus:ring-green-600 sm:text-sm sm:leading-6">
                         </div>
                     </div>
 

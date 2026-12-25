@@ -26,8 +26,12 @@ class PpdbApplicationManagementController extends Controller
             $query->where('jalur_pendaftaran', $request->jalur);
         }
 
+        if ($request->filled('jenjang') && $request->jenjang !== 'all') {
+            $query->where('jenjang', $request->jenjang);
+        }
+
         if ($request->filled('search')) {
-            $search = $request->search;
+            $search = addcslashes($request->search, '%_\\');
             $query->where(function ($q) use ($search) {
                 $q->where('full_name', 'like', "%{$search}%")
                   ->orWhere('parent_name', 'like', "%{$search}%")
@@ -44,6 +48,8 @@ class PpdbApplicationManagementController extends Controller
             'pending'  => PpdbApplication::where('status', 'pending')->count(),
             'approved' => PpdbApplication::where('status', 'approved')->count(),
             'rejected' => PpdbApplication::where('status', 'rejected')->count(),
+            'ra'       => PpdbApplication::where('jenjang', 'ra')->count(),
+            'kober'    => PpdbApplication::where('jenjang', 'kober')->count(),
         ];
 
         return view('super-admin.ppdb.index', compact('applications', 'stats'));
@@ -92,17 +98,54 @@ class PpdbApplicationManagementController extends Controller
     }
 
     /**
+     * Polling endpoint untuk notifikasi dan popup real-time pendaftaran SPMB baru
+     */
+    public function checkNew(Request $request)
+    {
+        $lastId = (int) $request->query('last_id', 0);
+
+        // Ambil pendaftaran terbaru jika id > lastId
+        $newApplications = [];
+        if ($lastId > 0) {
+            $newApplications = PpdbApplication::where('id', '>', $lastId)
+                ->where('status', 'pending')
+                ->latest()
+                ->take(5)
+                ->get();
+        }
+
+        $latestApplication = PpdbApplication::latest('id')->first();
+        $latestId = $latestApplication ? $latestApplication->id : 0;
+
+        $pendingCount = PpdbApplication::where('status', 'pending')->count();
+        $recentPending = PpdbApplication::where('status', 'pending')
+            ->latest()
+            ->take(6)
+            ->get(['id', 'full_name', 'registration_number', 'jalur_pendaftaran', 'nominal_biaya', 'created_at']);
+
+        return response()->json([
+            'latest_id'       => $latestId,
+            'pending_count'   => $pendingCount,
+            'has_new'         => count($newApplications) > 0,
+            'new_items'       => $newApplications,
+            'recent_pending'  => $recentPending,
+        ]);
+    }
+
+    /**
      * Download / Export data pendaftaran SPMB ke format Excel
      */
     public function export(Request $request)
     {
-        $status = $request->status;
-        $search = $request->search;
-        $jalur  = $request->jalur;
+        $status  = $request->status;
+        $search  = $request->search;
+        $jalur   = $request->jalur;
+        $jenjang = $request->jenjang;
         $timestamp = date('Y-m-d_His');
-        $fileName = "Data_Pendaftar_SPMB_RA_AL-IKHWAN_{$timestamp}.xlsx";
+        $prefix = $jenjang && $jenjang !== 'all' ? strtoupper($jenjang) . '_' : '';
+        $fileName = "Data_Pendaftar_SPMB_{$prefix}RA_KOBER_AL-IKHWAN_{$timestamp}.xlsx";
 
-        return Excel::download(new PpdbApplicationsExport($status, $search, $jalur), $fileName);
+        return Excel::download(new PpdbApplicationsExport($status, $search, $jalur, $jenjang), $fileName);
     }
 
     /**
@@ -125,5 +168,36 @@ class PpdbApplicationManagementController extends Controller
             Log::error('Gagal import Excel SPMB: ' . $e->getMessage());
             return back()->with('error', 'Gagal mengimpor file Excel: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Hapus data pendaftaran SPMB beserta berkas terkait
+     */
+    public function destroy($id)
+    {
+        $application = PpdbApplication::findOrFail($id);
+        $studentName = $application->full_name;
+        $regNumber   = $application->registration_number;
+
+        // Hapus file-file berkas fisik dari storage jika ada
+        $files = [
+            $application->foto_kk,
+            $application->foto_akta,
+            $application->foto_rapot_paud,
+            $application->surat_kematian,
+            $application->foto_desil,
+            $application->bukti_transfer,
+        ];
+
+        foreach ($files as $filePath) {
+            if ($filePath && \Illuminate\Support\Facades\Storage::disk('public')->exists($filePath)) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($filePath);
+            }
+        }
+
+        $application->delete();
+
+        return redirect()->route('super_admin.ppdb_applications.index')
+            ->with('success', "Data pendaftaran {$studentName} ({$regNumber}) berhasil dihapus dari sistem!");
     }
 }

@@ -33,7 +33,7 @@ class PpdbStatusUpdatedMail extends Mailable
             : 'PEMBERITAHUAN STATUS PENDAFTARAN (DITOLAK)';
 
         return new Envelope(
-            subject: "[SPMB RA AL-IKHWAN] {$statusText} - {$this->application->registration_number}",
+            subject: "[SPMB RA & KOBER AL-IKHWAN] {$statusText} - {$this->application->registration_number}",
         );
     }
 
