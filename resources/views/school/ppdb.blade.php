@@ -410,7 +410,7 @@
             <div class="mt-4 text-xs leading-relaxed text-slate-700">
                 @if($userApplication->status === 'approved')
                     <div class="p-4 bg-white/80 rounded-2xl border border-emerald-200">
-                        <p class="font-bold text-emerald-900 text-sm mb-1">🎉 Selamat, Pendaftaran Ananda Diterima!</p>
+                        <p class="font-bold text-emerald-900 text-sm mb-1">ðŸŽ‰ Selamat, Pendaftaran Ananda Diterima!</p>
                         <p class="text-emerald-800">Seluruh dokumen dan pembayaran telah diverifikasi. Kami juga telah mengirimkan email konfirmasi ke <strong>{{ $userApplication->email }}</strong>. Panitia akan segera menghubungi Anda via WhatsApp.</p>
                         @if($userApplication->catatan)
                             <div class="mt-2 pt-2 border-t border-emerald-100 text-emerald-900">
@@ -420,7 +420,7 @@
                     </div>
                 @elseif($userApplication->status === 'rejected')
                     <div class="p-4 bg-white/80 rounded-2xl border border-red-200">
-                        <p class="font-bold text-red-900 text-sm mb-1">⚠️ Mohon Maaf, Berkas Pendaftaran Ditolak</p>
+                        <p class="font-bold text-red-900 text-sm mb-1">âš ï¸ Mohon Maaf, Berkas Pendaftaran Ditolak</p>
                         <div class="p-3 bg-red-50 rounded-xl border border-red-200 text-red-800 my-2">
                             <span class="font-bold block uppercase text-[10px]">Alasan Penolakan:</span>
                             <p class="mt-0.5 font-medium">{{ $userApplication->catatan ?? 'Berkas yang diunggah belum memenuhi persyaratan.' }}</p>
@@ -429,7 +429,7 @@
                     </div>
                 @else
                     <div class="p-4 bg-white/80 rounded-2xl border border-amber-200">
-                        <p class="font-bold text-amber-900 text-sm mb-1">⏳ Berkas Sedang Diverifikasi oleh Panitia</p>
+                        <p class="font-bold text-amber-900 text-sm mb-1">â³ Berkas Sedang Diverifikasi oleh Panitia</p>
                         <p class="text-amber-800">Formulir pendaftaran dan berkas ananda telah kami terima. Admin & Super Admin sedang memeriksa keabsahan Kartu Keluarga, Akta Kelahiran, dan Bukti Pembayaran. Hasil verifikasi akan diumumkan di sini dan dikirimkan otomatis ke alamat Gmail Anda.</p>
                     </div>
                 @endif
@@ -809,6 +809,38 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Catatan Pembayaran Cicilan 2x (Responsif Desktop & Mobile) -->
+            <div class="max-w-5xl mx-auto mt-8">
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-blue-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+                    <div class="flex items-start gap-3.5 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 text-[#0D2461] flex items-center justify-center shrink-0 border border-blue-100">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-sm sm:text-base font-extrabold text-[#0D2461] uppercase tracking-tight">Catatan Pembayaran</h3>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-100 text-emerald-800">Bisa Dicicil 2x</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Pembayaran biaya pendaftaran dapat <strong class="text-slate-800">dicicil sebanyak 2 kali (2x)</strong>. Untuk konfirmasi dan pembayaran tahap selanjutnya, silakan hubungi <strong class="text-[#0D2461]">kontak nomor di bawah</strong> atau dapat dilaksanakan langsung di <strong class="text-slate-800">Yayasan</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-2.5 shrink-0 w-full md:w-auto">
+                        <a href="https://wa.me/6285864069090?text={{ urlencode('Assalamu\'alaikum, saya ingin konfirmasi pembayaran cicilan SPMB RA & KOBER AL-IKHWAN.') }}"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all active:scale-95 w-full sm:w-auto whitespace-nowrap">
+                            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.063 1.141 1.016 2.109 1.328 2.406 1.484.297.156.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.391-.25.656-.156.266.094 1.703.813 2 .953.297.141.484.219.563.344.078.125.078.719-.172 1.422z"/>
+                            </svg>
+                            <span>WhatsApp (+62 858-6406-9090)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -943,7 +975,7 @@
                                         </a>
                                     </div>
                                     <div class="relative">
-                                        <input :type="showLoginPassword ? 'text' : 'password'" x-model="loginPassword" required placeholder="••••••••"
+                                        <input :type="showLoginPassword ? 'text' : 'password'" x-model="loginPassword" required placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                                                class="w-full pl-4 pr-10 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-green-500 focus:ring-green-500">
                                         <button type="button" @click="showLoginPassword = !showLoginPassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
                                             <svg x-show="!showLoginPassword" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1241,7 +1273,7 @@
                                         </button>
                                     </div>
                                     <div class="relative">
-                                        <input type="text" x-model="forgotOtp" required maxlength="6" inputmode="numeric" placeholder="● ● ● ● ● ●"
+                                        <input type="text" x-model="forgotOtp" required maxlength="6" inputmode="numeric" placeholder="â— â— â— â— â— â—"
                                                class="w-full px-4 py-3 bg-white rounded-xl border-2 border-emerald-300 text-center text-2xl tracking-[0.4em] font-mono font-black text-[#0D2461] placeholder:text-slate-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 shadow-inner transition-all">
                                     </div>
                                     <p class="text-[10px] text-slate-400 text-center mt-1.5 font-medium">Periksa kotak masuk utama atau folder spam email Anda</p>
@@ -1480,6 +1512,19 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Catatan Cicilan 2x di Modal Pembayaran -->
+                        <div x-show="selectedJalur !== 'yatim'" class="p-3 bg-amber-50/90 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1.5">
+                            <p class="font-bold flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Catatan: Pembayaran dapat dicicil 2x</span>
+                            </p>
+                            <p class="text-[11px] leading-relaxed text-amber-800">
+                                Untuk pembayaran selanjutnya silakan hubungi <strong>kontak nomor di bawah</strong>:
+                                <a href="https://wa.me/6285864069090?text={{ urlencode('Assalamu\'alaikum, saya ingin konfirmasi pembayaran cicilan SPMB RA & KOBER AL-IKHWAN.') }}" target="_blank" rel="noopener noreferrer" class="font-bold underline text-emerald-700 hover:text-emerald-800 whitespace-nowrap">+62 858-6406-9090 (WhatsApp)</a>
+                                dan dapat dilaksanakan langsung di <strong>Yayasan</strong>.
+                            </p>
                         </div>
 
                         <!-- Data Calon Murid -->

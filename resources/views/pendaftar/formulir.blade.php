@@ -376,6 +376,11 @@
                             @endif
                             <input type="file" name="bukti_transfer" accept="image/*,.pdf"
                                    class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer border border-slate-200 dark:border-slate-600 rounded-xl p-2 bg-white dark:bg-slate-700">
+                            <div class="mt-2 p-2.5 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
+                                <span class="font-bold">Catatan:</span> Pembayaran dapat <strong>dicicil 2x</strong>. Untuk pembayaran selanjutnya silakan hubungi <strong>kontak nomor di bawah</strong>:
+                                <a href="https://wa.me/6285864069090?text={{ urlencode('Assalamu\'alaikum, saya ingin konfirmasi pembayaran cicilan SPMB RA & KOBER AL-IKHWAN.') }}" target="_blank" rel="noopener noreferrer" class="font-bold underline text-emerald-700 dark:text-emerald-400 whitespace-nowrap">+62 858-6406-9090 (WhatsApp)</a>
+                                dan bisa dilaksanakan di <strong>Yayasan</strong>.
+                            </div>
                         </div>
 
                         {{-- Info khusus jalur Anak Yatim / Piatu (bebas biaya) --}}
